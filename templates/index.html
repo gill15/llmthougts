@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Thought Process - Brain Visualization</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 LLM Thought Process</h1>
+            <p class="subtitle">Visualizing AI thoughts like a human brain</p>
+        </header>
+
+        <div class="controls">
+            <div class="input-group">
+                <input type="text" id="promptInput" placeholder="Enter a prompt to generate thoughts..." />
+                <button id="sendBtn">Send</button>
+            </div>
+            <div class="button-group">
+                <button id="streamBtn">Start Streaming</button>
+                <button id="stopBtn" disabled>Stop Streaming</button>
+                <button id="clearBtn">Clear Thoughts</button>
+                <button id="memoriesBtn">View Memories</button>
+            </div>
+        </div>
+
+        <div class="brain-container">
+            <canvas id="brainCanvas"></canvas>
+            <div id="thoughtsContainer"></div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Active Thoughts:</span>
+                <span id="activeThoughts">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Total Memories:</span>
+                <span id="totalMemories">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Thought Rate:</span>
+                <span id="thoughtRate">0/min</span>
+            </div>
+        </div>
+
+        <!-- Memories Modal -->
+        <div id="memoriesModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Long-Term Memory</h2>
+                <div id="memoriesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
+
